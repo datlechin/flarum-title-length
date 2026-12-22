@@ -13,6 +13,7 @@ namespace Datlechin\TitleLength;
 
 use Flarum\Api\Resource\DiscussionResource;
 use Flarum\Extend;
+use Flarum\Settings\Event\Saving;
 
 return [
     (new Extend\Frontend('admin'))
@@ -22,6 +23,9 @@ return [
 
     (new Extend\ApiResource(DiscussionResource::class))
         ->field('title', Api\TitleField::class),
+
+    (new Extend\Event())
+        ->listen(Saving::class, Listener\ValidateSettings::class),
 
     (new Extend\Settings())
         ->default('datlechin-title-length.limit', true)

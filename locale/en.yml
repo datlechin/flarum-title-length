@@ -1,11 +1,9 @@
 datlechin-title-length:
   admin:
     settings:
-      limit_label: Enable limit title length
-      limit_help: Enable to use custom title length limit. If disabled, the Flarum's default title length limit will be used.
+      limit_label: Use custom title lengths
+      limit_help: If disabled, Flarum's default of 3 to 80 characters is used.
       min_label: Minimum length
-      min_help: The minimum length of the title, the minimum value is 1.
+      min_help: The minimum number of characters in a title, from 1 to 1000. Default is 3.
       max_label: Maximum length
-      max_help: The maximum length of the title, the maximum value is 1000.
-
-  forum:
+      max_help: The maximum number of characters in a title, from 1 to 1000. Default is 80.

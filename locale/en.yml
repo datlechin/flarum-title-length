@@ -7,3 +7,6 @@ datlechin-title-length:
       min_help: The minimum number of characters in a title, from 1 to 1000. Default is 3.
       max_label: Maximum length
       max_help: The maximum number of characters in a title, from 1 to 1000. Default is 80.
+
+  forum:
+    title_length_message: "The title must be between {min} and {max} characters."

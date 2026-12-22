@@ -2,9 +2,9 @@ name: Title Length JS
 
 on: [workflow_dispatch, push, pull_request]
 
-# The reusable workflow definitions will be moved to the `flarum/framework` repo soon.
-# This will break your current script.
-# When this happens, run `flarum-cli audit infra --fix` to update your infrastructure.
+# The build job commits the compiled bundles back to the branch.
+permissions:
+  contents: write
 
 jobs:
   run:
@@ -12,10 +12,12 @@ jobs:
     with:
       enable_bundlewatch: false
       enable_prettier: true
-      enable_typescript: false
+      enable_typescript: true
+
+      # `typescript-coverage-report` has no release for TypeScript 5.
+      type_coverage_script: ''
 
       frontend_directory: ./js
+      backend_directory: .
       js_package_manager: npm
       main_git_branch: master
-    secrets:
-      bundlewatch_github_token: ${{ secrets.BUNDLEWATCH_GITHUB_TOKEN }}

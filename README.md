@@ -1,14 +1,20 @@
 # Title Length
 
-![License](https://img.shields.io/badge/license-MIT-blue.svg) [![Latest Stable Version](https://img.shields.io/packagist/v/datlechin/flarum-title-length.svg)](https://packagist.org/packages/datlechin/flarum-title-length) [![Total Downloads](https://img.shields.io/packagist/dt/datlechin/flarum-title-length.svg)](https://packagist.org/packages/datlechin/flarum-title-length)
+[![License](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE.md) [![Latest Stable Version](https://img.shields.io/packagist/v/datlechin/flarum-title-length.svg)](https://packagist.org/packages/datlechin/flarum-title-length) [![Total Downloads](https://img.shields.io/packagist/dt/datlechin/flarum-title-length.svg)](https://packagist.org/packages/datlechin/flarum-title-length)
 
-A [Flarum](http://flarum.org) extension. Customize discussion title length.
+A [Flarum](https://flarum.org) extension. Set the minimum and maximum length of discussion titles.
 
-![](https://i.imgur.com/sgL4IBu.png)
+![Settings](screenshots/admin.png)
+
+## Features
+
+- Set the minimum and maximum title length, up to 1000 characters.
+- Applies when starting and when renaming a discussion.
+- Checked in the composer and the rename dialog, and again by the server.
 
 ## Installation
 
-Install with composer:
+Requires Flarum 2.0 and PHP 8.3.
 
 ```sh
 composer require datlechin/flarum-title-length:"*"
@@ -18,8 +24,17 @@ composer require datlechin/flarum-title-length:"*"
 
 ```sh
 composer update datlechin/flarum-title-length:"*"
+php flarum migrate
 php flarum cache:clear
 ```
+
+## Settings
+
+| Setting | Default | Description |
+| --- | --- | --- |
+| Use custom title lengths | On | If off, Flarum's default of 3 to 80 characters is used. |
+| Minimum length | 3 | From 1 to 1000. |
+| Maximum length | 80 | From 1 to 1000. Must not be less than the minimum. |
 
 ## Links
 

@@ -175,4 +175,21 @@ class LimitsDiscussionTitlesTest extends TestCase
         $this->assertSame(201, $this->start(str_repeat('a', 1000))->getStatusCode());
         $this->assertRejectsTitle($this->start(str_repeat('a', 1001)));
     }
+
+    #[Test]
+    public function cuts_the_slug_of_a_long_title_to_its_column(): void
+    {
+        $this->saveSettings(['datlechin-title-length.max' => '1000']);
+
+        $response = $this->start(str_repeat('a', 1000));
+        $this->assertSame(201, $response->getStatusCode(), (string) $response->getBody());
+
+        $id = json_decode((string) $response->getBody(), true)['data']['id'];
+        $slug = fn () => $this->database()->table('discussions')->where('id', $id)->value('slug');
+
+        $this->assertSame(str_repeat('a', 255), $slug());
+
+        $this->assertSame(200, $this->rename($id, str_repeat('b', 600))->getStatusCode());
+        $this->assertSame(str_repeat('b', 255), $slug());
+    }
 }

@@ -13,6 +13,7 @@ namespace Datlechin\TitleLength;
 
 use Flarum\Api\Resource\DiscussionResource;
 use Flarum\Api\Resource\ForumResource;
+use Flarum\Discussion\Discussion;
 use Flarum\Extend;
 use Flarum\Settings\Event\Saving;
 
@@ -32,7 +33,8 @@ return [
         ->fields(Api\ForumResourceFields::class),
 
     (new Extend\Event())
-        ->listen(Saving::class, Listener\ValidateSettings::class),
+        ->listen(Saving::class, Listener\ValidateSettings::class)
+        ->listen('eloquent.saving: '.Discussion::class, Listener\TruncateSlug::class),
 
     (new Extend\Settings())
         ->default('datlechin-title-length.limit', true)

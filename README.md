@@ -1,6 +1,6 @@
 # Title Length
 
-[![License](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE.md) [![Latest Stable Version](https://img.shields.io/packagist/v/datlechin/flarum-title-length.svg)](https://packagist.org/packages/datlechin/flarum-title-length) [![Total Downloads](https://img.shields.io/packagist/dt/datlechin/flarum-title-length.svg)](https://packagist.org/packages/datlechin/flarum-title-length)
+[![License](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE.md) [![Latest Stable Version](https://img.shields.io/packagist/v/datlechin/flarum-title-length.svg)](https://packagist.org/packages/datlechin/flarum-title-length) [![Total Downloads](https://img.shields.io/packagist/dt/datlechin/flarum-title-length.svg)](https://packagist.org/packages/datlechin/flarum-title-length) [![Sponsor](https://img.shields.io/github/sponsors/datlechin?logo=githubsponsors&label=Sponsor)](https://github.com/sponsors/datlechin)
 
 A [Flarum](https://flarum.org) extension. Set the minimum and maximum length of discussion titles.
 
@@ -35,6 +35,10 @@ php flarum cache:clear
 | Use custom title lengths | On | If off, Flarum's default of 3 to 80 characters is used. |
 | Minimum length | 3 | From 1 to 1000. |
 | Maximum length | 80 | From 1 to 1000. Must not be less than the minimum. |
+
+## Sponsors
+
+If this extension is useful to you, you can sponsor the work via [GitHub Sponsors](https://github.com/sponsors/datlechin) or [Buy Me a Coffee](https://buymeacoffee.com/ngoquocdat).
 
 ## Links
 

@@ -13,5 +13,5 @@ return [
         $schema->table('discussions', function (Blueprint $table) {
             $table->string('title', 200)->change();
         });
-    }
+    },
 ];

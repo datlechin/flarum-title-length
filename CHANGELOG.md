@@ -13,13 +13,14 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 ### Changed
 
-- **Breaking:** Requires Flarum 2.0 and PHP 8.3.
+- **Breaking:** Requires Flarum 2.0.0 or later, not a beta or release candidate.
 - Saving the settings fails if a length is not a whole number from 1 to 1000, or if the maximum is less than the minimum.
 
 ### Fixed
 
 - An empty maximum length rejected every title. An empty or invalid setting now uses the default.
 - A maximum above 1000 is now treated as 1000, the length of the title column.
+- Titles longer than 255 characters could not be saved on PostgreSQL.
 
 ## [1.0.0-beta.1] - 2026-05-05
 

@@ -16,15 +16,15 @@ use Flarum\Extend;
 
 return [
     (new Extend\Frontend('admin'))
-        ->js(__DIR__ . '/js/dist/admin.js'),
+        ->js(__DIR__.'/js/dist/admin.js'),
 
-    new Extend\Locales(__DIR__ . '/locale'),
+    new Extend\Locales(__DIR__.'/locale'),
 
     (new Extend\ApiResource(DiscussionResource::class))
-        ->field('title', OverrideTitleLength::class),
+        ->field('title', Api\TitleField::class),
 
     (new Extend\Settings())
         ->default('datlechin-title-length.limit', true)
-        ->default('datlechin-title-length.min', 3)
-        ->default('datlechin-title-length.max', 80),
+        ->default('datlechin-title-length.min', TitleLength::DEFAULT_MIN)
+        ->default('datlechin-title-length.max', TitleLength::DEFAULT_MAX),
 ];
